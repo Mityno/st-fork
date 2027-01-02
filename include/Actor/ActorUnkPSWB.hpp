@@ -8,6 +8,7 @@
 #include "RefStruct.hpp"
 #include "Render/ModelRender.hpp"
 #include "Unknown/Common.hpp"
+#include "Unknown/UnkStruct_ov000_0207f4e8.hpp"
 #include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "Unknown/UnkStruct_ov048_021375e4.hpp"
 #include "Unknown/UnkStruct_ov048_02137600.hpp"
@@ -34,8 +35,17 @@ public:
 
 class ActorUnkPSWB_184 : public UnkSystem7 {
 public:
+    /* 04 */ unk32 mUnk_04;
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */
+
     ActorUnkPSWB_184(UnkSystem7_UnkStruct_00* param1) :
         UnkSystem7(param1) {}
+
+    ActorUnkPSWB_184(UnkSystem7_UnkStruct_00* param1, unk32 param2, unk32 param3) :
+        UnkSystem7(param1),
+        mUnk_04(param2),
+        mUnk_08(param3) {}
 };
 
 class ActorUnkPSWB_194 : public ActorUnkSCCN_B8 {
@@ -145,13 +155,12 @@ class ActorProfileUnkPSWB_Base : public ActorProfile_Derived1 {
 public:
     /* 000 (base) */
     /* 0D8 */ ActorProfileUnkPSWB_Base_D8 mUnk_D8;
-    /* 0FC */ unk32 mUnk_FC; // Some kind of unknown struct/class
+    /* 0FC */ UnkStruct_ov000_0207f4e8 mUnk_FC; // Some kind of unknown struct/class
     /* 100 */
 
     ActorProfileUnkPSWB_Base(ActorId param1) :
-        ActorProfile_Derived1(param1) {
-        func_ov000_0207f4e8(&mUnk_FC);
-    }
+        ActorProfile_Derived1(param1),
+        mUnk_FC() {}
 };
 
 class ActorProfileUnkPSWB : public ActorProfileUnkPSWB_Base {
