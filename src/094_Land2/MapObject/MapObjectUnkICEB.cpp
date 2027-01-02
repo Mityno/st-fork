@@ -20,7 +20,20 @@ ActorProfileUnkPSWB_Base_D8 data_ov094_02179538;
 UnkStruct_ov000_0207f47c data_ov094_02179520;
 UnkStruct_ov000_0207f4e8 data_ov094_0217955c;
 
-ActorUnkPSWB_184 data_ov094_021794f0(NULL, -1, 0); // Doesn't go to the right place in bss
+class UnkStruct_data_ov094_021794f0 : public ActorUnkPSWB_184 {
+public:
+    /* 04 */ unk32 mUnk_04;
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */
+
+    UnkStruct_data_ov094_021794f0(UnkSystem7_UnkStruct_00* param1, unk32 param2, unk32 param3) :
+        ActorUnkPSWB_184(param1),
+        mUnk_04(param2),
+        mUnk_08(param3) {}
+
+    ~UnkStruct_data_ov094_021794f0() {}
+};
+UnkStruct_data_ov094_021794f0 data_ov094_021794f0(NULL, -1, 0); // Doesn't go to the right place in bss
 
 DECL_PROFILE(MapObjectProfileUnkICEB);
 

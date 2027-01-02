@@ -35,17 +35,10 @@ public:
 
 class ActorUnkPSWB_184 : public UnkSystem7 {
 public:
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */
+    /* 04 */
 
     ActorUnkPSWB_184(UnkSystem7_UnkStruct_00* param1) :
         UnkSystem7(param1) {}
-
-    ActorUnkPSWB_184(UnkSystem7_UnkStruct_00* param1, unk32 param2, unk32 param3) :
-        UnkSystem7(param1),
-        mUnk_04(param2),
-        mUnk_08(param3) {}
 };
 
 class ActorUnkPSWB_194 : public ActorUnkSCCN_B8 {
