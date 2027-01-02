@@ -1076,7 +1076,7 @@ _ZGVN15ProfileInstanceI19ActorProfileUnkBPAPE8sProfileE kind:bss addr:0x021094c8
 @10117 kind:bss addr:0x021094cc
 _ZN15ProfileInstanceI19ActorProfileUnkBPAPE8sProfileE kind:bss addr:0x021094d8
 _ZGVN15ProfileInstanceI19ActorProfileUnkCLZNE8sProfileE kind:bss addr:0x02109514
-@10123 kind:bss addr:0x02109518
+@5255 kind:bss addr:0x02109518
 _ZN15ProfileInstanceI19ActorProfileUnkCLZNE8sProfileE kind:bss addr:0x02109524
 _ZGVN15ProfileInstanceI19ActorProfileUnkFOFAE8sProfileE kind:bss addr:0x02109560
 @10129 kind:bss addr:0x02109564
