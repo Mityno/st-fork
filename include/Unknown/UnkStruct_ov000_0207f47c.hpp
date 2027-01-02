@@ -8,7 +8,8 @@ class UnkStruct_ov000_0207f47c : public UnkStruct_027e09c0_04 {
 public:
     /* 00 */ void* mUnk_00;
     /* 04 */ VecFx32 mUnk_04;
-    /* 10 */ PAD(0x10, 0x18);
+    /* 10 */ u16 mUnk_10;
+    /* 14 */ PAD(0x14, 0x18);
     /* 18 */
 
     UnkStruct_ov000_0207f47c();  // func_ov000_0207f47c

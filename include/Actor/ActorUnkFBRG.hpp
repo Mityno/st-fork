@@ -42,8 +42,7 @@ public:
     /* 130 */ ActorUnkFBRG_130 mUnk_130;
     /* 174 */ UnkStruct_ov000_0207f750 mUnk_174;
     /* 190 */ UnkStruct_ov000_0207f47c mUnk_190;
-    /* 1A0 */ u16 mUnk_1A0;
-    /* 1A4 */ PAD(0x1A4, 0x1A8); // Might belong to mUnk_190, needed to match actor size
+    /* 1A8 */
 
     ActorUnkFBRG();
 

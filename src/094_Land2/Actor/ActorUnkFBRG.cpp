@@ -93,7 +93,7 @@ bool ActorUnkFBRG::Init(unk32 param1) {
         vec.y            = 0;
         mUnk_190.mUnk_00 = &mUnk_174.mUnk_04;
         VecFx32_Copy(&vec, &mUnk_190.mUnk_04);
-        mUnk_1A0 = mAngle.angle_s;
+        mUnk_190.mUnk_10 = mAngle.angle_s;
         func_ov000_0207e1dc(&mUnk_190);
     }
 
