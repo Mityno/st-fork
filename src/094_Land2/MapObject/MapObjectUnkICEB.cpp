@@ -1,8 +1,12 @@
 #include "MapObject/MapObjectUnkICEB.hpp"
+#include "Actor/ActorCharacter.hpp"
+#include "Actor/ActorManager.hpp"
 #include "Actor/ActorUnkPSWB.hpp"
 #include "CommonFuncs.hpp"
 #include "MapObject/MapObject.hpp"
+#include "System/Random.hpp"
 #include "Unknown/Common.hpp"
+#include "Unknown/UnkStruct_027e09c0.hpp"
 #include "Unknown/UnkStruct_ov000_0207f47c.hpp"
 #include "Unknown/UnkStruct_ov000_0207f4e8.hpp"
 #include "flags.h"
@@ -85,14 +89,57 @@ MapObjectUnkICEB::MapObjectUnkICEB() :
     data_ov094_021794f0.func_ov000_020a0334();
 }
 
-void MapObjectUnkICEB::func_ov094_02173c10(void) {}
-void MapObjectUnkICEB::func_ov094_02173c40(void) {}
-void MapObjectUnkICEB::func_ov094_02173d34(void) {}
+bool MapObjectUnkICEB::Init(void) {
+    this->vfunc_38(0);
+    mPos.y += FX_F32_TO_FX32(0.41f);
+    return true;
+}
+
+void MapObjectUnkICEB::Setup(void) {}
+void MapObjectUnkICEB::vfunc_08(void) {}
 void MapObjectUnkICEB::func_ov094_0217425c(void) {}
 void MapObjectUnkICEB::func_ov094_021742d8(void) {}
-void MapObjectUnkICEB::func_ov094_02174360(void) {}
-void MapObjectUnkICEB::func_ov094_0217448c(void) {}
-void MapObjectUnkICEB::func_ov094_0217460c(void) {}
+
+bool MapObjectUnkICEB::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
+    switch (param2) {
+        case 0xC: {
+            Actor* actor = gpActorManager->func_01fff3b4(param1);
+            // INFO: ActorCharacter* is a placeholder to access mUnk_128
+            if (actor != NULL && ((ActorCharacter*) actor)->mUnk_128 == 2) {
+                if (mUnk_40 == 0) {
+                    if (mUnk_5A != 0) {
+                        return false;
+                    }
+                    this->vfunc_38(1);
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        case 0x10:
+            if (mUnk_40 != 2 && mUnk_40 != 3) {
+                return false;
+            }
+            if (param1.acRef.HasTypeIndexValue(0x100) && param1.acRef.unk_id == 0) {
+                data_027e09c0->func_ov000_0207e20c(&data_ov094_02179520, &mPos);
+            }
+            break;
+        case 0x4:
+            return false;
+        default:
+            break;
+    }
+
+    if (mUnk_40 != 2 && mUnk_40 != 3) {
+        return false;
+    } else {
+        return true;
+    }
+}
+
+void MapObjectUnkICEB::vfunc_38(unk32 param1) {}
+void MapObjectUnkICEB::vfunc_14(unk32 param1) {}
 
 bool MapObjectUnkICEB::func_ov094_02174694(void) {
     bool ret = true;
@@ -102,7 +149,19 @@ bool MapObjectUnkICEB::func_ov094_02174694(void) {
     return ret;
 }
 
-void MapObjectUnkICEB::func_ov094_021746ac(void) {}
+bool MapObjectUnkICEB::func_ov094_021746ac(unk32 param1) {
+    if (mUnk_5C[param1] == NULL) {
+        return false;
+    }
+    return mUnk_5C[param1]->func_ov094_02174694();
+}
+
 void MapObjectUnkICEB::func_ov094_021746cc(void) {}
-void MapObjectUnkICEB::func_ov094_02174870(void) {}
-void MapObjectUnkICEB::func_ov094_02174888(void) {}
+
+void MapObjectUnkICEB::func_ov094_02174870(void) {
+    this->vfunc_38(2);
+}
+
+u16 MapObjectUnkICEB::func_ov094_02174888(void) {
+    return gRandom.Next32(0x2D) + 0x1B8;
+}

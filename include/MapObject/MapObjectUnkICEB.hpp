@@ -15,27 +15,28 @@ public:
     /* 54 */ unk16 mUnk_54;
     /* 56 */ unk16 mUnk_56;
     /* 58 */ unk16 mUnk_58;
-    /* 5A */ unk8 mUnk_5A;
+    /* 5A */ u8 mUnk_5A;
     /* 5B */ unk8 mUnk_5B;
-    /* 5C */ unk32 mUnk_5C[4];
+    /* 5C */ MapObjectUnkICEB* mUnk_5C[4];
     /* 6C */ unk8 mUnk_6C;
     /* 6D */ unk8 mUnk_6D;
 
     MapObjectUnkICEB();
 
-    void func_ov094_02173c10(void);
-    void func_ov094_02173c40(void);
-    void func_ov094_02173d34(void);
+    /* 00 */ virtual bool Init() override;
+    /* 04 */ virtual void Setup() override;
+    /* 08 */ virtual void vfunc_08() override;
+    /* 14 */ virtual void vfunc_14(unk32 param1) override;
+    /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) override;
+    /* 38 */ virtual void vfunc_38(unk32 param1) override;
+
     void func_ov094_0217425c(void);
     void func_ov094_021742d8(void);
-    void func_ov094_02174360(void);
-    void func_ov094_0217448c(void);
-    void func_ov094_0217460c(void);
     bool func_ov094_02174694(void);
-    void func_ov094_021746ac(void);
+    bool func_ov094_021746ac(unk32 param1);
     void func_ov094_021746cc(void);
     void func_ov094_02174870(void);
-    void func_ov094_02174888(void);
+    u16 func_ov094_02174888(void);
 };
 
 class MapObjectProfileUnkICEB_Base : public MapObjectProfile_Derived2 {

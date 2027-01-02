@@ -1823,7 +1823,7 @@ from:0x0217493c kind:load to:0x0217971c module:overlay(94)
 from:0x02174950 kind:arm_call to:0x02011f3c module:main
 from:0x0217495c kind:arm_call to:0x021749b4 module:overlay(94)
 from:0x02174974 kind:arm_call to:0x0209c9a8 module:overlay(0)
-from:0x021749ac kind:load to:0x02178388 module:overlay(94)
+from:0x021749ac kind:load to:0x02178380 module:overlay(94) add:0x8
 from:0x021749bc kind:arm_call to:0x0209cfe0 module:overlay(0)
 from:0x021749fc kind:load to:0x021783a4 module:overlay(94)
 from:0x02174a00 kind:load to:0x020b1960 add:0x8 module:overlay(0)
